@@ -1,0 +1,33 @@
+/* Signature branding and motion. Loaded after the existing styles. */
+.brand-logo { flex-shrink: 0; display: inline-flex; align-items: center; }
+.brand-logo img {
+    display: block;
+    width: 208px;
+    height: 132px;
+    max-width: 100%;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    /* Preserve the supplied artwork and its alpha; use ivory on burgundy. */
+    filter: brightness(0) invert(1) sepia(.18) saturate(.75);
+}
+.nav { gap: 12px; }
+.nav-actions { gap: 8px; }
+.home-page .categories-strip { grid-template-columns: repeat(3,minmax(0,1fr)); margin-block: 24px 36px; }
+.home-page .categories-strip a { min-height: 88px; }
+.hero-slide { transform: translateX(22px); transition: opacity .65s ease, transform .65s ease, visibility 0s linear .65s; }
+.hero-slide.is-active { transform: translateX(0); transition: opacity .65s ease, transform .65s ease, visibility 0s; }
+.hero-visual .hero-main-image { filter: none; }
+.signature-footer { position: relative; isolation: isolate; overflow: hidden; }
+.footer-watermark { position: absolute; width: min(820px,94%); height: auto; right: -90px; top: 50%; transform: translateY(-50%); opacity: .065; filter: brightness(0) invert(1); pointer-events: none; z-index: -1; }
+.footer-brand img { width: 240px; max-width: 100%; height: auto; border-radius: 0; display: block; margin-bottom: 18px; filter: brightness(0) invert(1) sepia(.18) saturate(.75); }
+.reveal-pending { opacity: 0; transform: translateY(24px); }
+.reveal-ready { transition: opacity .65s ease, transform .65s ease; }
+@media (max-width: 1180px) { .brand-logo img { width: 186px; height: 112px; } }
+@media (max-width: 960px) { .nav { flex-wrap: wrap; } .nav-actions { flex-wrap: wrap; } }
+@media (max-width: 680px) { .home-page .categories-strip { grid-template-columns: 1fr; } .brand-logo img { width: 158px; height: 94px; } .nav-actions { justify-content: flex-start; } .home-page .categories-strip a { min-height: 64px; } .footer-brand img { width: 210px; } .footer-watermark { width: min(520px,120%); right: -70px; opacity: .04; } }
+@media (prefers-reduced-motion: reduce) { .reveal-pending { opacity: 1; transform: none; } .reveal-ready, .hero-slide, .hero-slide.is-active { transition: none; transform: none; } }
+
+/* Three equal collection buttons on desktop; stacked on narrow screens. */
+.home-page .categories-strip a { justify-content: flex-start; min-width: 0; }
+.home-page .categories-strip a b { margin-left: auto; }

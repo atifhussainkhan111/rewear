@@ -1,0 +1,107 @@
+/* REWEAR — Burgundy and cream interface refinements. */
+.nav { gap: 16px; }
+.links { gap: 0; }
+.links a {
+    position: relative;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 12px;
+    transition: background .22s, box-shadow .22s, transform .22s;
+}
+.links a + a::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 25%;
+    height: 50%;
+    border-left: 1px solid #d7a9b47a;
+}
+.links a:hover, .links a.active {
+    background: #ffffff16;
+    border-color: #ffffff24;
+    box-shadow: inset 0 1px 0 #ffffff22, 0 3px 6px #35182244;
+    color: white;
+}
+.nav-actions { gap: 10px; }
+.nav-login, .account summary, .nav-search, .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 9px 13px;
+    border: 1px solid #e4b8c277;
+    border-radius: 7px;
+    background: linear-gradient(#80374b, #632235);
+    color: #fff8f3;
+    box-shadow: 0 3px 0 #431622;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    font-weight: 700;
+}
+.nav-search { width: 42px; padding: 0; flex-shrink: 0; }
+.mobile-toggle { display: none; }
+.nav-login:hover, .account summary:hover, .nav-search:hover, .mobile-toggle:hover {
+    background: #92465a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 #431622;
+}
+.account-menu { top: calc(100% + 9px); }
+.btn, .tabs a {
+    box-shadow: 0 3px 0 #43162238, 0 5px 12px #3518220e;
+    transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+}
+.btn:hover, .tabs a:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #43162238, 0 9px 17px #35182218; }
+.btn:active, .tabs a:active, .nav-login:active, .nav-search:active { transform: translateY(2px); box-shadow: none; }
+.tabs { gap: 12px; padding-bottom: 12px; }
+.tabs a { border-radius: 7px; }
+.categories-strip { border: 0; gap: 14px; margin-block: 22px 32px; }
+.categories-strip a, .categories-strip a:first-child, .categories-strip a:last-child, .categories-strip a:nth-child(3) {
+    min-width: 0;
+    min-height: 77px;
+    padding: 15px;
+    border: 1px solid #d4c2b3;
+    border-radius: 10px;
+    background: linear-gradient(150deg, #fffdf9, #eee4d9);
+    box-shadow: inset 0 1px 0 white, 0 5px 0 #cebdad, 0 10px 18px #49342415;
+    font-size: clamp(15px, 1.55vw, 23px);
+    transition: transform .23s, box-shadow .23s, background .23s, color .23s;
+}
+.categories-strip a span { display: grid; place-items: center; flex-shrink: 0; width: 29px; height: 29px; border-radius: 50%; background: #6b2638; color: #fff; font-size: 10px; }
+.categories-strip a:hover { transform: translateY(-4px); background: linear-gradient(150deg, #783247, #5b1d30); color: white; box-shadow: 0 8px 0 #431622, 0 14px 20px #49342426; }
+.categories-strip a:hover span { background: #f7f3ed; color: #6b2638; }
+.categories-strip a:hover b { color: white; transform: translate(2px,-2px); }
+.categories-strip a:active { transform: translateY(3px); box-shadow: 0 2px 0 #cebdad; }
+.wardrobe-search { position: fixed; margin: 0 0 0 auto; inset: 0 0 0 auto; width: min(480px, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; background: var(--bg); color: var(--text); padding: 26px; overflow: auto; box-shadow: -15px 0 50px #35182238; }
+.wardrobe-search[open] { animation: search-enter .25s ease-out; }
+.wardrobe-search::backdrop { background: #28141db0; }
+@keyframes search-enter { from { transform: translateX(100%); opacity: .6; } to { transform: translateX(0); opacity: 1; } }
+.search-heading { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 22px; }
+.search-heading h2 { font-size: 30px; margin: 0; }
+.search-close { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--accent); font-size: 26px; width: 38px; height: 38px; flex-shrink: 0; line-height: 1; }
+.wardrobe-search-form { display: flex; gap: 8px; }
+.wardrobe-search-form input { flex: 1; min-width: 0; border-radius: 6px; }
+.wardrobe-search-form .btn { flex-shrink: 0; }
+.search-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.search-quick a { border: 1px solid var(--line); border-radius: 20px; padding: 5px 11px; font-size: 12px; background: var(--paper); }
+.search-quick a:hover { background: var(--accent); color: white; }
+.search-status { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.search-results-list { display: grid; gap: 8px; margin-bottom: 16px; }
+.search-result { display: grid; grid-template-columns: 80px minmax(0,1fr); align-items: center; gap: 15px; padding: 9px; border: 1px solid transparent; border-radius: 6px; transition: background .2s, border-color .2s; }
+.search-result:hover { background: var(--paper); border-color: var(--line); }
+.search-result img { width: 80px; height: 94px; object-fit: contain; background: var(--surface); }
+.search-result > span { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.search-result small { color: var(--muted); }
+.search-result strong { color: var(--accent); }
+@media (max-width: 1100px) { .links a { padding-inline: 7px; font-size: 11px; } .nav { gap: 10px; } }
+@media (max-width: 960px) {
+    .nav { flex-wrap: wrap; }
+    .mobile-toggle { display: inline-flex; order: 2; margin-left: auto; }
+    .nav-actions { order: 3; }
+    .links { display: none; order: 4; width: 100%; flex-direction: column; align-items: stretch; }
+    .links.open { display: flex; }
+    .links a + a::before { display: none; }
+    .categories-strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 480px) { .nav { padding: 10px 16px; } .nav-actions { width: 100%; justify-content: flex-end; } .nav-sell { display: inline-flex; } .categories-strip { gap: 12px; } .categories-strip a { padding: 10px; gap: 7px; } .wardrobe-search { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { .wardrobe-search[open] { animation: none; } .nav a, .btn, .tabs a, .categories-strip a { transition: none; } }

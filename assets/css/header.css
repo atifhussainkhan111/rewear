@@ -1,0 +1,202 @@
+/* Minimal maroon masthead — scoped to the shared website header. */
+.rewear-announcement {
+    background: #491321;
+    color: #fff5eb;
+    border-bottom: 1px solid #e9d4be66;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .23em;
+    line-height: 1.5;
+}
+
+.rewear-header {
+    --header-ivory: #fff6eb;
+    background: linear-gradient(110deg, #5a192c, #702638 70%, #621c30);
+    color: var(--header-ivory);
+    border-bottom: 1px solid #c5a48e88;
+    box-shadow: 0 5px 18px #36131d18;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+
+.rewear-header .nav {
+    display: flex;
+    max-width: 1680px;
+    min-height: 100px;
+    padding: 12px clamp(18px, 2.4vw, 40px);
+    margin: 0 auto;
+    gap: clamp(12px, 1.6vw, 26px);
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.signature-lockup {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 13px;
+    color: var(--header-ivory);
+    white-space: nowrap;
+}
+
+.signature-monogram {
+    width: clamp(78px, 6.8vw, 116px);
+    height: auto;
+    object-fit: contain;
+}
+
+.signature-wordmark {
+    border-left: 1px solid #efdece99;
+    padding-left: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.signature-name {
+    font: 400 clamp(25px, 2.1vw, 37px)/1 Georgia, 'Times New Roman', serif;
+    letter-spacing: -.025em;
+}
+
+.signature-tagline {
+    font: 600 8px/1.3 Georgia, 'Times New Roman', serif;
+    letter-spacing: .11em;
+}
+
+.rewear-header .links {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    gap: clamp(2px, .35vw, 7px);
+    padding: 0;
+    order: initial;
+}
+
+.rewear-header .links a {
+    display: block;
+    padding: 9px clamp(5px, .65vw, 12px);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: clamp(12px, .92vw, 15px);
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--header-ivory);
+    white-space: nowrap;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.rewear-header .links a::before,
+.rewear-header .links a::after { display: none; }
+.rewear-header .links a:hover { background: #ffffff13; border-color: #fff6eb38; box-shadow: none; }
+.rewear-header .links a.active { background: #fff4e8; border-color: #fff4e8; color: #621c30; font-weight: 700; box-shadow: none; }
+.rewear-header .links .mobile-all-pieces { display: none; }
+
+.rewear-header .nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    border-left: 1px solid #efdece85;
+    padding-left: 15px;
+    width: auto;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    order: initial;
+}
+
+.rewear-header .header-icon,
+.rewear-header .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 40px;
+    min-height: 40px;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--header-ivory);
+    box-shadow: none;
+    transition: background .2s, border-color .2s, transform .2s;
+}
+
+.rewear-header .header-icon svg { width: 24px; height: 24px; }
+.rewear-header .header-icon:hover, .rewear-header .mobile-toggle:hover { background: #ffffff13; border-color: #fff6eb38; transform: translateY(-1px); box-shadow: none; }
+.rewear-header .header-icon:active { transform: translateY(1px); }
+.rewear-header .header-session { border-left: 1px solid #efdece85; margin-left: 4px; padding-left: 13px; }
+
+.rewear-header .nav-login,
+.rewear-header .account summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #fff6ebd9;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--header-ivory);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: background .2s, color .2s;
+}
+
+.rewear-header .account summary { max-width: 124px; overflow: hidden; text-overflow: ellipsis; display: block; }
+.rewear-header .account summary::-webkit-details-marker { display: none; }
+.rewear-header .nav-login:hover, .rewear-header .account summary:hover { background: #fff4e8; color: #621c30; transform: none; box-shadow: none; }
+.rewear-header .account-menu { top: calc(100% + 10px); border-radius: 8px; }
+.rewear-header :focus-visible { outline: 2px solid #ffdfac; outline-offset: 3px; }
+.rewear-header .mobile-toggle { display: none; }
+.header-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 1270px) {
+    .rewear-header .nav { gap: 12px; padding-inline: 20px; }
+    .signature-lockup { gap: 9px; }
+    .signature-wordmark { padding-left: 10px; }
+    .signature-tagline { font-size: 7px; }
+    .rewear-header .nav-actions { gap: 3px; padding-left: 9px; }
+    .rewear-header .header-icon { width: 32px; }
+    .rewear-header .header-session { padding-left: 9px; }
+    .rewear-header .nav-login, .rewear-header .account summary { padding-inline: 10px; }
+}
+
+@media (max-width: 1120px) {
+    .rewear-header .nav { min-height: 82px; flex-wrap: wrap; }
+    .rewear-header .mobile-toggle { display: inline-flex; margin-left: auto; order: 2; }
+    .rewear-header .nav-actions { order: 1; margin-left: auto; }
+    .rewear-header .links { display: none; flex: 1 0 100%; order: 3; align-items: stretch; gap: 4px; padding: 10px 0 3px; border-top: 1px solid #fff6eb33; }
+    .rewear-header .links.open { display: flex; flex-direction: column; }
+    .rewear-header .links a { padding: 10px 12px; font-size: 14px; }
+    .rewear-header .links .mobile-all-pieces { display: block; }
+    .rewear-header .mobile-toggle { margin-left: 0; }
+}
+
+@media (max-width: 600px) {
+    .rewear-announcement { font-size: 8px; letter-spacing: .12em; }
+    .rewear-announcement span { margin: 0 3px; }
+    .rewear-header .nav { gap: 8px; padding: 10px 14px; }
+    .signature-lockup { flex: 1 0 auto; }
+    .signature-monogram { width: 77px; }
+    .signature-name { font-size: 25px; }
+    .signature-tagline { font-size: 7px; }
+    .rewear-header .mobile-toggle { order: 1; margin-left: auto; }
+    .rewear-header .nav-actions { order: 2; flex: 1 0 100%; border-left: 0; border-top: 1px solid #fff6eb33; padding: 7px 0 0; justify-content: space-between; }
+    .rewear-header .header-icon { width: 40px; }
+    .rewear-header .header-session { margin-left: auto; }
+    .rewear-header .nav-login, .rewear-header .account summary { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rewear-header a, .rewear-header button, .rewear-header summary { transition: none; }
+}

@@ -1,0 +1,8 @@
+1. Import fresh database or upgrade existing database after backup.
+2. Verify only Fancy, Formal, Casual categories. Fresh installation: 18 products (Fancy 7, Formal 6, Casual 5).
+3. Check the three equally aligned category buttons, all three slideshow links, search, journal, login artwork and logo. Scroll homepage and check animation. Verify no old sample products are visible.
+4. Register as customer and as admin applicant in separate sessions.
+5. Pending applicant cannot enter admin panel or approve any applications.
+6. Main admin approves applicant. Approved applicant can enter admin panel but cannot approve other admins.
+7. Reject another application; applicant stays customer.
+8. Submit a photo listing, approve it, verify public image and requests/messages.
